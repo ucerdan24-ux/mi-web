@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philautia 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2ecc71;
+    --green-dark: #27ae60;
+    --green-light: #eafaf1;
+    --teal: #1abc9c;
+    --teal-light: #e8faf6;
+    --yellow: #f1c40f;
+    --yellow-light: #fef9e7;
+    --pink: #e91e8c;
+    --pink-light: #fce4f0;
+    --blue: #3498db;
+    --blue-light: #ebf5fb;
+    --purple: #9b59b6;
+    --purple-light: #f5eef8;
+    --orange: #e67e22;
+    --orange-light: #fef0e7;
+    --red: #e74c3c;
+    --text: #2c3e50;
+    --text-muted: #7f8c8d;
+    --white: #ffffff;
+    --bg: #f8fffe;
+    --radius: 18px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #2ecc71 0%, #1abc9c 100%);
+    padding: 20px 20px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 0; right: 0;
+    height: 40px;
+    background: var(--bg);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+
+  .logo {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    letter-spacing: 1px;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 24px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    display: flex;
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar { display: none; }
+
+  nav button {
+    flex: 0 0 auto;
+    padding: 14px 16px;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  nav button .nav-icon { font-size: 18px; }
+  nav button:hover { color: var(--green-dark); background: var(--green-light); }
+  nav button.active {
+    color: var(--green-dark);
+    border-bottom-color: var(--green);
+    background: var(--green-light);
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; padding: 20px 16px 100px; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--green);
+  }
+
+  .card.teal { border-left-color: var(--teal); }
+  .card.yellow { border-left-color: var(--yellow); }
+  .card.pink { border-left-color: var(--pink); }
+  .card.blue { border-left-color: var(--blue); }
+  .card.purple { border-left-color: var(--purple); }
+  .card.orange { border-left-color: var(--orange); }
+  .card.red { border-left-color: var(--red); }
+
+  .card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card p, .card li {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #3d4f61;
+  }
+
+  .card ul { padding-left: 20px; margin-top: 8px; }
+  .card li { margin-bottom: 6px; }
+
+  .highlight-box {
+    background: var(--green-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--green-dark);
+    font-weight: 600;
+  }
+
+  .highlight-box.yellow-bg { background: var(--yellow-light); color: #7d6608; }
+  .highlight-box.pink-bg { background: var(--pink-light); color: #8e1063; }
+  .highlight-box.blue-bg { background: var(--blue-light); color: #1a5276; }
+  .highlight-box.purple-bg { background: var(--purple-light); color: #6c3483; }
+  .highlight-box.orange-bg { background: var(--orange-light); color: #935116; }
+
+  /* ===== HERO CARD ===== */
+  .hero-card {
+    background: linear-gradient(135deg, #2ecc71, #1abc9c);
+    color: white;
+    border-radius: 22px;
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 25px rgba(46,204,113,0.3);
+  }
+
+  .hero-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  .hero-card p { font-size: 15px; line-height: 1.7; opacity: 0.95; }
+
+  /* ===== TOPIC GRID ===== */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .topic-btn {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .topic-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .topic-btn:active { transform: scale(0.97); }
+  .topic-btn .topic-icon { font-size: 28px; margin-bottom: 6px; display: block; }
+  .topic-btn .topic-label { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.3; }
+
+  /* ===== MYTH CARDS ===== */
+  .myth-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .myth-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .myth-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .myth-badge.false { background: #fdecea; color: var(--red); }
+  .myth-badge.true { background: var(--green-light); color: var(--green-dark); }
+
+  .myth-statement { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.4; }
+
+  .myth-explain {
+    font-size: 14px;
+    color: #4a6274;
+    line-height: 1.6;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  /* ===== CHAT ===== */
+  .chat-container {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, #2ecc71, #1abc9c);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chat-avatar {
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .chat-info h3 {
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  .chat-info p { color: rgba(255,255,255,0.8); font-size: 12px; }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background: #a8f0c8;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  #chatBox {
+    height: 340px;
+    overflow-y: auto;
+    padding: 16px;
+    background: #f8fffe;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #c8e6c9 transparent;
+  }
+
+  .msg {
+    max-width: 84%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    animation: msgIn 0.25s ease;
+  }
+
+  @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .msg.user {
+    background: linear-gradient(135deg, #2ecc71, #1abc9c);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 6px;
+  }
+
+  .msg.bot {
+    background: white;
+    color: var(--text);
+    align-self: flex-start;
+    border-bottom-left-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+
+  .msg.typing {
+    background: white;
+    align-self: flex-start;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border-bottom-left-radius: 6px;
+  }
+
+  .typing-dots span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: bounce 1.2s infinite;
+  }
+
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .chat-input-area {
+    padding: 12px 16px;
+    background: white;
+    border-top: 1px solid #e8f5e9;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  #chatInput {
+    flex: 1;
+    border: 1.5px solid #c8e6c9;
+    border-radius: 24px;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--bg);
+  }
+
+  #chatInput:focus { border-color: var(--green); }
+
+  .send-btn {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #2ecc71, #1abc9c);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .send-btn:hover { transform: scale(1.08); }
+  .send-btn:active { transform: scale(0.95); }
+
+  .quick-chips {
+    padding: 10px 16px 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .quick-chips::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    background: var(--green-light);
+    color: var(--green-dark);
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .chip:hover { background: var(--green); color: white; }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== CONTACT FORM ===== */
+  .form-group { margin-bottom: 14px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    border: 1.5px solid #dde8e4;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--green); }
+
+  .form-group textarea { height: 100px; resize: none; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #2ecc71, #1abc9c);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(46,204,113,0.3);
+  }
+
+  .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,204,113,0.4); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #2ecc71;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(46,204,113,0.4);
+    pointer-events: none;
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== BADGE ===== */
+  .badge {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge.pink { background: var(--pink-light); color: var(--pink); }
+  .badge.blue { background: var(--blue-light); color: var(--blue); }
+  .badge.purple { background: var(--purple-light); color: var(--purple); }
+  .badge.yellow { background: var(--yellow-light); color: #856404; }
+  .badge.orange { background: var(--orange-light); color: var(--orange); }
+  .badge.red { background: #fdecea; color: var(--red); }
+
+  /* ===== ACCORDION ===== */
+  .accordion-item {
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .accordion-header {
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+
+  .accordion-header:hover { background: #f8fffe; }
+  .accordion-header .acc-icon { font-size: 20px; flex-shrink: 0; }
+  .accordion-header .acc-arrow {
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .accordion-item.open .acc-arrow { transform: rotate(180deg); }
+
+  .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .accordion-item.open .accordion-body { max-height: 600px; }
+
+  .accordion-body-inner {
+    padding: 0 18px 18px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #4a6274;
+    border-top: 1px solid #f0f7f4;
+    padding-top: 14px;
+  }
+
+  .accordion-body-inner ul { padding-left: 18px; margin-top: 8px; }
+  .accordion-body-inner li { margin-bottom: 6px; }
+
+  .accordion-body-inner .tip {
+    background: var(--green-light);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--green-dark);
+    font-weight: 600;
+    margin-top: 12px;
+  }
+
+  /* ===== PHILAUTIA NAME STYLE ===== */
+  .brand {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    color: var(--green-dark);
+  }
+
+  .brand-ia {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+  }
+
+  .brand-ia .ia-part { color: var(--teal); }
+
+  @media (min-width: 520px) {
+    body { max-width: 540px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">🌱 Philautia</div>
+  <div class="logo-sub">amor propi · φιλαυτία</div>
+  <p class="tagline">Educació afectivo-sexual per a joves · 10–14 anys</p>
+</header>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <button class="active" onclick="show('home')" data-page="home">
+    <span class="nav-icon">🏠</span>Inici
+  </button>
+  <button onclick="show('info')" data-page="info">
+    <span class="nav-icon">📚</span>Temes
+  </button>
+  <button onclick="show('mitos')" data-page="mitos">
+    <span class="nav-icon">🧩</span>Mites
+  </button>
+  <button onclick="show('ia')" data-page="ia">
+    <span class="nav-icon">💬</span>PhilautIA
+  </button>
+  <button onclick="show('ajuda')" data-page="ajuda">
+    <span class="nav-icon">🤝</span>Ajuda
+  </button>
+  <button onclick="show('contacte')" data-page="contacte">
+    <span class="nav-icon">✉️</span>Contacte
+  </button>
+</nav>
+
+<!-- ========== HOME ========== -->
+<div id="home" class="page active">
+
+  <div class="hero-card">
+    <h2>👋 Hola!</h2>
+    <p>Aquest és el teu espai segur per aprendre sobre tu mateix/a, les teves emocions, el teu cos i les teves relacions. Aquí trobaràs informació clara i honesta, sense tabús.</p>
+  </div>
+
+  <p class="section-title">🗺️ Què pots trobar aquí?</p>
+
+  <div class="topic-grid">
+    <button class="topic-btn" onclick="show('info')">
+      <span class="topic-icon">🧠</span>
+      <span class="topic-label">Sexualitat i emocions</span>
+    </button>
+    <button class="topic-btn" onclick="show('info'); openAccordion(1)">
+      <span class="topic-icon">🌱</span>
+      <span class="topic-label">Canvis al teu cos</span>
+    </button>
+    <button class="topic-btn" onclick="show('info'); openAccordion(2)">
+      <span class="topic-icon">⚖️</span>
+      <span class="topic-label">Diversitat i respecte</span>
+    </button>
+    <button class="topic-btn" onclick="show('info'); openAccordion(3)">
+      <span class="topic-icon">💪</span>
+      <span class="topic-label">Autoestima</span>
+    </button>
+    <button class="topic-btn" onclick="show('info'); openAccordion(4)">
+      <span class="topic-icon">🛡️</span>
+      <span class="topic-label">Límits i decisions</span>
+    </button>
+    <button class="topic-btn" onclick="show('info'); openAccordion(5)">
+      <span class="topic-icon">📱</span>
+      <span class="topic-label">Xarxes i pressió</span>
+    </button>
+    <button class="topic-btn" onclick="show('mitos')">
+      <span class="topic-icon">🧩</span>
+      <span class="topic-label">Mites de l'amor</span>
+    </button>
+    <button class="topic-btn" onclick="show('ia')">
+      <span class="topic-icon">💬</span>
+      <span class="topic-label">Pregunta a la PhilautIA</span>
+    </button>
+  </div>
+
+  <div class="card teal">
+    <h3>👥 Qui som?</h3>
+    <p>Som alumnes de 2n de CFGS d'Integració Social de l'institut de <strong>L'Hospitalet de Llobregat</strong>, dins l'assignatura de <em>Projectes</em>. Hem creat aquest espai perquè creiem que mereixes informació real, adaptada a la teva edat i sense vergonya.</p>
+  </div>
+
+  <div class="card yellow">
+    <h3>💛 Què significa Philautia?</h3>
+    <p><strong>Philautia</strong> (φιλαυτία) és un terme grec que significa <em>amor propi</em>. Els grecs creien que estimar-te a tu mateix és la base de qualsevol relació sana. Per això vam triar aquest nom: perquè tot comença amb tu.</p>
+  </div>
+
+</div>
+
+<!-- ========== INFO ========== -->
+<div id="info" class="page">
+
+  <p class="section-title">📚 Temes importants</p>
+
+  <!-- 1. Sexualitat -->
+  <div class="accordion-item open" id="acc-0">
+    <div class="accordion-header" onclick="toggleAccordion(0)">
+      <span class="acc-icon">🧠</span>
+      <span style="flex:1">Què és la sexualitat?</span>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <span class="badge">Fonamental</span>
+        <p>La sexualitat <strong>no és només sexe</strong>. Inclou moltes més coses:</p>
+        <ul>
+          <li>Com et sents amb tu mateix/a</li>
+          <li>Com et relaciones amb els altres</li>
+          <li>La teva identitat: qui ets i com et veus</li>
+          <li>Les teves emocions i sentiments</li>
+          <li>Els canvis del teu cos</li>
+        </ul>
+        <div class="tip">💡 <strong>Recorda:</strong> "La sexualitat forma part de qui ets: com et sents, com et relaciones i com canvia el teu cos."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Pubertat -->
+  <div class="accordion-item" id="acc-1">
+    <div class="accordion-header" onclick="toggleAccordion(1)">
+      <span class="acc-icon">🌱</span>
+      <span style="flex:1">Canvis entre els 10 i 14 anys</span>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <span class="badge yellow">Pubertat</span>
+        <p>La <strong>pubertat</strong> és l'etapa en què el cos i les emocions canvien. És completament normal i li passa a tothom, encara que no al mateix moment:</p>
+        <ul>
+          <li>Canvis al cos (alçada, pèl, corbes, veu...)</li>
+          <li>Menstruació en persones amb úter</li>
+          <li>Primeres ereccions i ejaculacions en persones amb penis</li>
+          <li>Emocions més intenses</li>
+          <li>Més curiositat sobre les relacions</li>
+        </ul>
+        <div class="tip">💡 <strong>Important:</strong> Cada persona té el seu propi ritme. No hi ha una edat "correcta" per a aquestes coses. Si alguna cosa et preocupa, parla amb un adult de confiança.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Diversitat -->
+  <div class="accordion-item" id="acc-2">
+    <div class="accordion-header" onclick="toggleAccordion(2)">
+      <span class="acc-icon">⚖️</span>
+      <span style="flex:1">Diversitat i respecte</span>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <span class="badge pink">Identitat</span>
+        <p>No tothom viu la sexualitat de la mateixa manera, i això és perfectament normal.</p>
+        <ul>
+          <li><strong>Orientació sexual:</strong> A qui et sents atret/a (nois, noies, ambdós, ningú...)</li>
+          <li><strong>Identitat de gènere:</strong> Com et sents per dins (noi, noia, no binari...)</li>
+          <li><strong>Expressió de gènere:</strong> Com tries mostrar-te al món</li>
+        </ul>
+        <p style="margin-top:10px;">No hi ha una sola manera "normal" de ser. L'important és el <strong>respecte</strong> cap a totes les persones.</p>
+        <div class="tip">💡 Si algú et fa sentir malament per qui ets, això no és acceptable. Tens dret a ser tu mateix/a.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Autoestima -->
+  <div class="accordion-item" id="acc-3">
+    <div class="accordion-header" onclick="toggleAccordion(3)">
+      <span class="acc-icon">💪</span>
+      <span style="flex:1">Autoestima i com et veus</span>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <span class="badge blue">Benestar</span>
+        <p>L'<strong>autoestima</strong> és com et valores a tu mateix/a. A la teva edat és normal que canviï molt.</p>
+        <ul>
+          <li>Comparar-te amb altres pot fer-te sentir malament, però tothom és diferent</li>
+          <li>El teu cos està canviant, i això pot ser incòmode, però és temporal!</li>
+          <li>No necessites agradar a tothom</li>
+          <li>El que penses de tu mateix/a importa més que el que pensen els altres</li>
+        </ul>
+        <div class="tip">💡 Fes una llista de les coses que més t'agraden de tu. No han de ser físiques: poden ser habilitats, valors o maneres de ser.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Límits -->
+  <div class="accordion-item" id="acc-4">
+    <div class="accordion-header" onclick="toggleAccordion(4)">
+      <span class="acc-icon">🛡️</span>
+      <span style="flex:1">Cuidar-te i prendre bones decisions</span>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <span class="badge purple">Seguretat</span>
+        <p>Tenir <strong>límits</strong> significa saber què et fa sentir bé i què no, i poder dir-ho.</p>
+        <ul>
+          <li>Ningú té dret a tocar-te si tu no vols</li>
+          <li>Pots dir NO en qualsevol moment, encara que abans hagis dit sí</li>
+          <li>El <strong>consentiment</strong> és l'acord lliure, informat i entusiasta de totes les persones</li>
+          <li>Escolta com et sents abans de prendre decisions</li>
+        </ul>
+        <div class="tip">💡 Si algú et pressiona o et fa sentir malament per posar límits, parla amb un adult de confiança. No estàs sol/a.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Pornografia -->
+  <div class="accordion-item" id="acc-5">
+    <div class="accordion-header" onclick="toggleAccordion(5)">
+      <span class="acc-icon">🚫</span>
+      <span style="flex:1">Pornografia i internet</span>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <span class="badge red">Important</span>
+        <p>El que veus a internet moltes vegades <strong>no mostra relacions reals ni respectuoses</strong>.</p>
+        <ul>
+          <li>La pornografia és ficció, com una pel·lícula d'acció: no reflecteix la realitat</li>
+          <li>Pot crear expectatives falses sobre el cos i el sexe</li>
+          <li>Moltes vegades no mostra el respecte ni el consentiment</li>
+          <li>Si accidentalment veus alguna cosa que t'incomoda, és normal sentir-se confós/a</li>
+        </ul>
+        <div class="tip">💡 Si tens dubtes sobre alguna cosa que has vist online, pots preguntar-ho a algú de confiança o usar la nostra PhilautIA.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Xarxes socials -->
+  <div class="accordion-item" id="acc-6">
+    <div class="accordion-header" onclick="toggleAccordion(6)">
+      <span class="acc-icon">📱</span>
+      <span style="flex:1">Xarxes socials i pressió</span>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <span class="badge orange">Digital</span>
+        <ul>
+          <li>Les fotos a les xarxes tenen filtres, edició i moltes preses: no són la realitat</li>
+          <li>Comparar-se amb influencers pot baixar l'autoestima, fins i tot sabent-ho</li>
+          <li>La "pressió social" és real: pots sentir que has d'actuar d'una certa manera per encaixar</li>
+          <li>Els teus "m'agrada" no defineixen el teu valor com a persona</li>
+        </ul>
+        <div class="tip">💡 Si alguna cosa a les xarxes et fa sentir malament repetidament, pots silenciar o deixar de seguir aquell compte. El teu benestar importa més que estar al dia.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Emocions i relacions -->
+  <div class="accordion-item" id="acc-7">
+    <div class="accordion-header" onclick="toggleAccordion(7)">
+      <span class="acc-icon">❤️</span>
+      <span style="flex:1">Emocions i relacions sanes</span>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <span class="badge pink">Relacions</span>
+        <p>Una relació sana —ja sigui amistat, família o parella— es basa en:</p>
+        <ul>
+          <li>✅ <strong>Comunicació:</strong> poder dir com et sents</li>
+          <li>✅ <strong>Respecte:</strong> acceptar les diferències sense jutjar</li>
+          <li>✅ <strong>Confiança:</strong> sentir-te segur/a amb aquella persona</li>
+          <li>✅ <strong>Empatia:</strong> entendre com se sent l'altre</li>
+          <li>✅ <strong>Espai propi:</strong> conservar la teva individualitat</li>
+        </ul>
+        <div class="tip">💡 En una relació sana et sents bé sent tu mateix/a. Si constantment et sents pressionat/a o malament, parla amb algú de confiança.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== MITES ========== -->
+<div id="mitos" class="page">
+
+  <p class="section-title">🧩 Mites sobre l'amor i les relacions</p>
+
+  <div class="card" style="border-left-color: #9b59b6; margin-bottom:18px;">
+    <p style="font-size:14px; color:#4a6274;">Hi ha moltes idees falses sobre l'amor que aprenem a les pel·lícules, xarxes socials i cançons. Anem a desmentir-les!</p>
+  </div>
+
+  <div class="myth-card">
+    <div class="myth-header">
+      <span class="myth-badge false">❌ FALS</span>
+      <span class="myth-statement">"Les gelosies són una mostra d'amor"</span>
+    </div>
+    <div class="myth-explain">Les gelosies són una emoció, però controlar algú o revisar el seu telèfon <strong>no és amor</strong>. En una relació sana hi ha confiança i espai personal.</div>
+  </div>
+
+  <div class="myth-card">
+    <div class="myth-header">
+      <span class="myth-badge false">❌ FALS</span>
+      <span class="myth-statement">"Si em vol, ho sabrà sense que li digui"</span>
+    </div>
+    <div class="myth-explain">Ningú no pot llegir la ment. La comunicació és essencial en qualsevol relació. Dir el que necessites no és feblesa, és maduresa!</div>
+  </div>
+
+  <div class="myth-card">
+    <div class="myth-header">
+      <span class="myth-badge false">❌ FALS</span>
+      <span class="myth-statement">"He d'agradar a tothom"</span>
+    </div>
+    <div class="myth-explain">És impossible agradar a tothom, i no passa res. L'important és relacionar-te amb persones que et valorin i et respectin tal com ets.</div>
+  </div>
+
+  <div class="myth-card">
+    <div class="myth-header">
+      <span class="myth-badge false">❌ FALS</span>
+      <span class="myth-statement">"L'amor veritable ho pot tot"</span>
+    </div>
+    <div class="myth-explain">L'amor no justifica el dany. Si una relació et fa sentir malament constantment, això no és amor sa, encara que hi hagi sentiments.</div>
+  </div>
+
+  <div class="myth-card">
+    <div class="myth-header">
+      <span class="myth-badge false">❌ FALS</span>
+      <span class="myth-statement">"Si no has tingut parella, hi ha alguna cosa malament en tu"</span>
+    </div>
+    <div class="myth-explain">No tenir parella a la teva edat és completament normal. Cada persona té el seu propi ritme i prioritats. No hi ha cap "edat correcta".</div>
+  </div>
+
+  <div class="myth-card">
+    <div class="myth-header">
+      <span class="myth-badge false">❌ FALS</span>
+      <span class="myth-statement">"Els nois no ploren / les noies són més sensibles"</span>
+    </div>
+    <div class="myth-explain">Els estereotips de gènere ens limiten a tots. Qualsevol persona pot expressar les seves emocions, i fer-ho és senyal d'intel·ligència emocional, no de feblesa.</div>
+  </div>
+
+  <div class="myth-card">
+    <div class="myth-header">
+      <span class="myth-badge true">✅ VERITAT</span>
+      <span class="myth-statement">"Puc canviar d'opinió i dir NO en qualsevol moment"</span>
+    </div>
+    <div class="myth-explain">El consentiment es pot retirar en qualsevol moment. Que abans hagis dit sí no obliga a res. El teu cos i les teves decisions són teus.</div>
+  </div>
+
+</div>
+
+<!-- ========== PHILAUTIA ========== -->
+<div id="ia" class="page">
+
+  <p class="section-title">💬 Pregunta sense por</p>
+
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="chat-avatar">🌱</div>
+      <div class="chat-info">
+        <h3>Philaut<span style="color:#a8f0c8;">IA</span></h3>
+        <p><span class="status-dot"></span>En línia · La teva amiga virtual de confiança</p>
+      </div>
+    </div>
+
+    <div class="quick-chips">
+      <button class="chip" onclick="quickSend('Què és la pubertat?')">Pubertat</button>
+      <button class="chip" onclick="quickSend('Què és el consentiment?')">Consentiment</button>
+      <button class="chip" onclick="quickSend('Com milloro la meva autoestima?')">Autoestima</button>
+      <button class="chip" onclick="quickSend('Les xarxes afecten com em veig?')">Xarxes socials</button>
+      <button class="chip" onclick="quickSend('Em sento diferent dels altres')">Em sento diferent</button>
+    </div>
+
+    <div id="chatBox">
+      <div class="msg bot">Ei, hola! 👋 Soc la PhilautIA, la teva amiga virtual. Pots preguntar-me qualsevol cosa sobre emocions, el teu cos, relacions o sexualitat. Cap pregunta és tonta, de veritat — aquí no et jutjarà ningú! 💛</div>
+    </div>
+
+    <div class="chat-input-area">
+      <input id="chatInput" type="text" placeholder="Escriu la teva pregunta..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== AJUDA ========== -->
+<div id="ajuda" class="page">
+
+  <p class="section-title">🤝 Demanar ajuda és valent</p>
+
+  <div class="card">
+    <h3>🏠 Parlar amb la família</h3>
+    <p>Pot fer vergonya, però la família sol ser un suport important. Pots començar amb frases com:</p>
+    <div class="highlight-box">"Necessito preguntar-te alguna cosa que em genera dubtes..."</div>
+  </div>
+
+  <div class="card teal">
+    <h3>🏫 Parlar a l'escola</h3>
+    <p>El teu tutor/a, orientador/a o psicòleg/a escolar estan per ajudar-te. Són confidencials i no et jutgen.</p>
+    <div class="highlight-box">"Vull parlar amb l'orientador sobre alguna cosa personal."</div>
+  </div>
+
+  <div class="card blue">
+    <h3>📞 Recursos d'ajuda</h3>
+    <ul>
+      <li><strong>CJAS (Centres Joves):</strong> Atenció a joves a Catalunya</li>
+      <li><strong>Telèfon de l'Esperança:</strong> 93 414 48 48</li>
+      <li><strong>Línia 900 (violència):</strong> 900 900 120 (gratuït)</li>
+      <li><strong>LGTBI+ Catalunya:</strong> servei@casal-lambda.org</li>
+    </ul>
+  </div>
+
+  <div class="card yellow">
+    <h3>💛 No estàs sol/a</h3>
+    <p>Si alguna cosa et preocupa, et confon o et fa por, demanar ajuda no és feblesa. És el més intel·ligent que pots fer. Mereixes suport i orientació.</p>
+  </div>
+
+  <div class="card purple">
+    <h3>🔒 La teva privacitat importa</h3>
+    <p>Ningú hauria de pressionar-te per compartir informació íntima, fotos o missatges privats. Si algú ho fa, explica-ho a un adult de confiança.</p>
+    <div class="highlight-box purple-bg">Enviar fotos íntimes sent menor d'edat pot ser un delicte, encara que ho facis voluntàriament.</div>
+  </div>
+
+</div>
+
+<!-- ========== CONTACTE ========== -->
+<div id="contacte" class="page">
+
+  <p class="section-title">✉️ Contacta amb nosaltres</p>
+
+  <div class="card" style="margin-bottom:20px;">
+    <p style="font-size:14px; color:#4a6274;">Tens dubtes, suggeriments o alguna cosa que vulguis dir-nos? Escriu-nos. Som estudiants i volem millorar aquest projecte.</p>
+  </div>
+
+  <div class="form-group">
+    <label>El teu nom</label>
+    <input type="text" id="formName" placeholder="Ex: Anna">
+  </div>
+
+  <div class="form-group">
+    <label>Email (opcional)</label>
+    <input type="email" id="formEmail" placeholder="elteucorreu@exemple.com">
+  </div>
+
+  <div class="form-group">
+    <label>Tema</label>
+    <select id="formTopic">
+      <option value="">Selecciona un tema...</option>
+      <option value="duda">Tinc un dubte</option>
+      <option value="sugerencia">Suggeriment de millora</option>
+      <option value="error">He trobat un error</option>
+      <option value="otro">Altre</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Missatge</label>
+    <textarea id="formMsg" placeholder="Escriu aquí..."></textarea>
+  </div>
+
+  <button class="submit-btn" onclick="submitForm()">Enviar missatge ✉️</button>
+
+</div>
+
+<div class="toast" id="toast">✅ Missatge enviat! Gràcies 💛</div>
+
+<script>
+// ===== NAVIGATION =====
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`nav button[data-page="${id}"]`).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function openAccordion(n) {
+  setTimeout(() => {
+    document.querySelectorAll('.accordion-item').forEach((el, i) => {
+      if (i === n) el.classList.add('open');
+      else el.classList.remove('open');
+    });
+  }, 100);
+}
+
+function toggleAccordion(n) {
+  const el = document.getElementById(`acc-${n}`);
+  el.classList.toggle('open');
+}
+
+// ===== CHAT =====
+const chatBox = document.getElementById('chatBox');
+const chatInput = document.getElementById('chatInput');
+
+function quickSend(text) {
+  chatInput.value = text;
+  sendMessage();
+}
+
+function addMsg(text, type) {
+  const div = document.createElement('div');
+  div.className = `msg ${type}`;
+  div.innerHTML = text;
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+  return div;
+}
+
+function sendMessage() {
+  const text = chatInput.value.trim();
+  if (!text) return;
+
+  addMsg(text, 'user');
+  chatInput.value = '';
+
+  const typingEl = addMsg('<div class="typing-dots"><span></span><span></span><span></span></div>', 'typing');
+
+  const delay = 700 + Math.random() * 500;
+
+  setTimeout(() => {
+    typingEl.remove();
+    const reply = getReply(text.toLowerCase());
+    addMsg(reply, 'bot');
+  }, delay);
+}
+
+function getReply(t) {
+
+  // ── SALUTACIONS ──
+  if (/^(hola|ei|hey|bon dia|bona tarda|bona nit|salut|ey|sup|holi)/.test(t) || t.length < 6 && /(hola|ei|hey)/.test(t))
+    return "Ei, hola! 👋 Quina alegria que siguis aquí! Pots preguntar-me el que vulguis, sense cap vergonya. Estic aquí per tu 💛";
+
+  if (/(gràcies|gracies|moltes gràcies|moltes gracies|gràcies tia|gràcies tio)/.test(t))
+    return "De res, de veritat! 🥰 M'alegra haver-te pogut ajudar. Si se t'acut alguna altra cosa, ja saps on soc!";
+
+  if (/(com estàs|com estas|com et trobes|tot bé|tot be)/.test(t))
+    return "Jo súper bé, gràcies per preguntar! 😊 El que importa és com estàs TU. Si tens alguna cosa al cap, endavant — aquí estic!";
+
+  // ── SEXUALITAT GENERAL ──
+  if (/(qu[eè] [eé]s la sexualitat|sexualitat [eé]s|explicar sexualitat)/.test(t))
+    return "Bona pregunta! 😊 Molta gent pensa que la sexualitat és només sexe, però no — és molt més! Inclou com et sents amb tu mateix/a, com t'estimes, com et relaciones amb els altres, la teva identitat i els canvis del teu cos. Forma part de qui ets, i la viu tothom de manera diferent. No hi ha una manera 'correcta' de viure-la!";
+
+  // ── PUBERTAT ──
+  if (/(pubertat|qu[eè] [eé]s la pubertat)/.test(t))
+    return "La pubertat és l'etapa en què el teu cos i les teves emocions canvien per passar de la infància a l'edat adulta 🌱 Pot començar entre els 9 i 14 anys, i cada persona ho viu al seu ritme — no hi ha pressa! Els canvis normals inclouen: créixer d'alçada, aparició de pèl corporal, canvis a la veu, les primeres menstruacions o ereccions, i emocions molt més intenses. Tot és normal!";
+
+  if (/(canvis al cos|canvis físics|per qu[eè] m'est[aà] canviant|em creix|m'han sortit|vell corporal|pèl|pel corporal)/.test(t))
+    return "Els canvis al cos durant la pubertat són completament normals 🌱 Et pot créixer pèl a les aixelles, les cames, el pubis i la cara (en els nois). El cos canvia de forma, la pell es pot tornar més greixosa i poden sortir grans. Tot això és el teu cos preparant-se per a l'edat adulta. Si et genera angoixa, parla-ho amb algú de confiança!";
+
+  if (/(grans|acne|acnè|pell greixosa|espinells)/.test(t))
+    return "Uf, els grans... el gran clàssic de l'adolescència 😅 Surten perquè les hormones fan que la pell produeixi més greix. Consells: rentar la cara dues vegades al dia amb un producte suau, no tocar-los (ho sé, és difícil!), i si és molt greu, un dermatòleg pot ajudar molt. No et preocupis, a gairebé tothom li passa!";
+
+  if (/(m'olor[a]|suor|desodorant|olor corporal|estic suant)/.test(t))
+    return "Durant la pubertat les glàndules de suor s'activen més, i és normal que el cos olori diferent 😊 La solució és senzilla: dutxar-se regularment i usar desodorant. No hi ha res de vergonyós, li passa a tothom!";
+
+  if (/(veu|veu que em canvia|gall|em surt el gall|nois i la veu)/.test(t))
+    return "El canvi de veu és un dels canvis de la pubertat en els nois 🎤 Passa perquè la laringe (la 'caixa de la veu') creix. Pot sonar una mica inestable durant uns mesos — de vegades aguda, de vegades greu — i alguns dies surt el 'gall'. És temporal i completament normal, no et preocupis!";
+
+  if (/(pit|pits|mèmels|mèmel|em creix el pit|nois i pit)/.test(t))
+    return "Durant la pubertat, les persones amb úter els creix el pit — és un canvi totalment normal 🌸 Pot ser que al principi un pit creixi més ràpid que l'altre, i a vegades fa una mica de mal. En els nois, de vegades també pot aparèixer un petit bulto sota el mugró (és hormonal i sol desaparèixer sol). Si tens dubtes, consulta un metge!";
+
+  // ── MENSTRUACIÓ ──
+  if (/(menstruació|menstruacio|regla|primer|primer cop la regla|m'ha vingut la regla|em ve la regla|dolor de regla|quan ve la regla|cicle menstrual|cicle)/.test(t))
+    return "La menstruació és un procés natural del cos 💚 Li passa a les persones amb úter, normalment cada 21-35 dies, i dura entre 3 i 7 dies. És normal sentir molèsties o rampes, però si el dolor és molt fort, consulta un metge. Pots usar compreses, tampons o la copa menstrual. El cicle pot ser irregular els primers anys — no et preocupis, s'anirà regularitzant!";
+
+  if (/(compreses|tampons|copa menstrual|productes menstruals|quin producte)/.test(t))
+    return "Existeixen diverses opcions per a la menstruació 🌸 Les <b>compreses</b> van a la roba interior i són fàcils d'usar (ideals per als primers cops). Els <b>tampons</b> s'introdueixen al vagina i donen més llibertat de moviment. La <b>copa menstrual</b> és de silicona, és reutilitzable i ecològica. Les <b>bragues menstruals</b> semblen roba interior normal però absorbeixen. Cada opció és vàlida, tria la que et faci sentir còmode!";
+
+  // ── ERECCIONS I EJACULACIÓ ──
+  if (/(erecció|ereccions|em posa dura|pol·lució|pol·lucions|primera ejaculació|ejaculació|espermatozoides)/.test(t))
+    return "Les ereccions i ejaculacions formen part del desenvolupament dels nois durant la pubertat 💙 Les ereccions poden passar en qualsevol moment — de matí, a classe... — i pot ser incòmode, però és totalment involuntari i normal. La primera ejaculació sol passar entre els 11 i 14 anys. Les pol·lucions nocturnes (ejaculaciones mentre dorms) també són normals. Tot això vol dir que el teu cos s'està desenvolupant bé!";
+
+  // ── MÈTODES ANTICONCEPTIUS ──
+  if (/(anticonceptiu|anticonceptius|m[eè]todes anticonceptius|protecció|com no quedar embarassada|com no quedar embarassat|preservatiu|cond[oó]|pill|píndola|contraceptiu)/.test(t))
+    return "Bona pregunta, i molt important! 🛡️ Els mètodes anticonceptius serveixen per evitar embarassos i alguns també protegeixen de malalties de transmissió sexual (MTS). Els principals són:<br><br>🟢 <b>Preservatiu (condó)</b>: L'únic que protegeix TANT d'embaràs COM de MTS. Molt recomanat!<br>🟡 <b>Píndola anticonceptiva</b>: Hormonal, molt eficaç, però no protegeix de MTS.<br>🟡 <b>Pegat o anell vaginal</b>: També hormonals, mateixa eficàcia que la píndola.<br>🔵 <b>DIU</b>: Dispositiu intrauterí, molt eficaç i de llarga durada.<br>🔴 <b>Endemà (píndola del dia després)</b>: Per a emergències, no és anticonceptiu habitual.<br><br>Recorda: cap mètode és 100% eficaç excepte l'abstinència. Si tens dubtes, parla amb un metge o al teu centre de salut!";
+
+  if (/(malaltia de transmissió|mts|its|malaltia sexual|vih|sida|herpes|clamidia|gonorrea|sifilis|sífilis)/.test(t))
+    return "Les Infeccions de Transmissió Sexual (ITS) es transmeten pel contacte sexual 🏥 Les més comunes són: clamidia, gonorrea, sífilis, herpes genital, VPH i el VIH/SIDA. La bona notícia: la majoria es poden prevenir fàcilment usant el preservatiu correctament. Si creus que pots haver-te exposat a alguna, no t'espantis — parla amb un metge, la majoria es tracten. Fer-se revisions és un acte de cura envers un mateix!";
+
+  if (/(embaràs|embaras|puc quedar embarassada|com es queda embarassada|com es fa un fill|reproducció)/.test(t))
+    return "L'embaràs es produeix quan un espermatozoide fecunda un òvul 🌱 Això pot passar durant les relacions sexuals vaginals si no s'usa anticonceptiu. L'òvul fecundat s'implanta a l'úter i comença el desenvolupament del fetus, que dura aproximadament 9 mesos. Per prevenir un embaràs no desitjat, existeixen mètodes anticonceptius (pregunta'm sobre ells!). Si tens dubtes o preocupacions, parla amb un metge o una persona de confiança.";
+
+  // ── CONSENTIMENT ──
+  if (/(consentiment|qu[eè] [eé]s el consentiment|consentir|dir no|dir que no|em forçen|em pressionen|no vull)/.test(t))
+    return "El consentiment és fonamental i l'has de conèixer bé! 🛡️ Significa que qualsevol activitat sexual o de contacte físic ha de tenir el SÍ lliure, informat i entusiasta de totes les persones implicades. Punts clau:<br><br>✅ Pots dir NO en qualsevol moment, fins i tot si abans has dit sí.<br>✅ El silenci no és consentiment.<br>✅ La pressió, l'alcohol o les drogues invaliden el consentiment.<br>✅ Ningú et pot forçar ni manipular.<br><br>Si algú ignora el teu NO, és una falta molt greu. Parla amb un adult de confiança immediatament!";
+
+  // ── AUTOESTIMA ──
+  if (/(autoestima|no m'agrado|em veig malament|em veig gros|em veig grossa|em veig lleig|em veig lletja|odi el meu cos|no m'agrada el meu cos|insegur|insegura)/.test(t))
+    return "Ei, m'alegra que m'ho expliquis 💪 Sentir-se insegur/a amb el propi cos és súper comú a la teva edat — de fet, és gairebé universal! El cos canvia molt i de vegades sembla que no és el 'teu'. Però recorda: els cossos de les revistes i les xarxes estan molt editats i no representen la realitat. Tots els cossos son vàlids. Intenta tractar el teu cos amb la mateixa amabilitat que tractaries un amic 🌟";
+
+  if (/(comparar|em comparo|tothom és m[eé]s|els meus amics s[oó]n|tinc enveja del cos)/.test(t))
+    return "Comparar-se és trampa, perquè sempre trobaràs algú que tens alguna cosa diferent 😅 A les xarxes veus el millor de la gent, no la realitat. A més, tots estem en moments de canvi diferents — el cos d'algú que coneixeixes pot estar una mica per davant o per darrera del teu, i això no significa res. Tu vas al teu ritme, i és perfecte. Concentra't en el que el teu cos ÉS i POT FER, no en com sembla 💛";
+
+  if (/(autolesió|em faig mal|em tallo|em vull fer mal|em punxo)/.test(t))
+    return "Ei, gràcies per confiar-me això — és molt valent 🤍 Si t'estàs fent mal, és important que parleu amb algú de confiança com més aviat millor: un familiar, un professor, o un professional. No estàs sol/a en això. Pots trucar al Telèfon de l'Esperança (93 414 48 48) o al 024 (línia d'atenció a la conducta suïcida). Mereixeu ajuda i suport.";
+
+  // ── EMOCIONS ──
+  if (/(angoixa|anxi[eo]s|nervi[oó]s|neguit|estrès|estrés|em sento malament|em sento fatal|tot em supera)/.test(t))
+    return "Ei, nota que estàs passant un moment difícil i ho vull reconèixer 🤍 Sentir angoixa o estrès és molt comú a la teva edat — molts canvis passen alhora. Algunes coses que ajuden: respirar lentament (inspira 4 segons, aguanta 4, expira 4), parlar-ho amb algú de confiança, o fer alguna activitat que et relaxi. Si la sensació és molt intensa o persistent, parla amb un adult o professional. No has de carregar-ho tot sol/a!";
+
+  if (/(tristesa|trist|trista|estic plorant|ploro molt|em sento buit|em sento buida|deprimit|deprimida)/.test(t))
+    return "Sento molt que et sentis així 🤍 La tristesa és una emoció vàlida i tothom la sent. Però si dura molt o és molt intensa, és important parlar-ho amb algú: un familiar, un tutor, o un professional de la salut mental. No és feblesa demanar ajuda — és intel·ligència emocional. Recorda que el 024 és una línia gratuïta d'atenció psicològica disponible les 24h.";
+
+  if (/(ràbia|ràbia|rabia|enfadat|enfadada|m'enfado molt|perdo els nervis|no controlo la ràbia)/.test(t))
+    return "La ràbia és una emoció totalment vàlida! 😤 El problema no és sentir-la, sinó com la gestionem. Trucs útils: sortir a caminar o fer exercici per alliberar-la, escriure el que sents, parlar-ho quan estis més calmat/a, o respirar profundament. Si sents que perds el control sovint, parlar amb un professional pot ajudar molt. No t'has de sentir malament per tenir ràbia!";
+
+  if (/(sol|sola|solitud|no tinc amics|no tinc amigues|em sento sol|em sento sola|ningú m'entén)/.test(t))
+    return "Sentir-se sol/a és molt dur, i ho entenc 🤍 A la teva edat, les amistats canvien molt i de vegades és difícil trobar la teva gent. Però et prometo que existeix gent amb qui connectaràs. Consells: uneix-te a activitats o clubs que t'interessin (esport, música, lectura...), sigues obert/a a conèixer persones noves, i recorda que la qualitat de les amistats importa més que la quantitat. No estàs sol/a en sentir-te sol/a!";
+
+  // ── RELACIONS ──
+  if (/(relació sana|relació toxica|relació tòxica|com sé si la meva relació|senyals d'alerta|banderes vermelles|em fa sentir malament la meva parella)/.test(t))
+    return "Una relació sana es construeix sobre: confiança, comunicació, respecte i espai personal 💚 Les senyals d'alerta (banderes vermelles) d'una relació poc sana inclouen:<br><br>🚩 Et controla o et revisa el mòbil<br>🚩 Et fa sentir malament amb tu mateix/a<br>🚩 Et separa dels teus amics o família<br>🚩 Et pressiona per fer coses que no vols<br>🚩 Les gelosies excessives<br>🚩 Et fa sentir por<br><br>Si reconèixes alguna d'aquestes coses, parla amb un adult de confiança. Mereixes una relació en què et sentis bé i segur/a sempre!";
+
+  if (/(gelosies|gelosia|em posa gelós|em posa gelosa|la meva parella és gelosa|els cels s[oó]n amor)/.test(t))
+    return "Les gelosies puntuals i lleugeres poden ser normals, però quan es converteixen en control, ja no és amor 🚩 Revisar el mòbil, qüestionar cada amistat, enfadar-se perquè parles amb altres... això no és estimar, és controlar. En una relació sana hi ha confiança. Si la teva parella et fa sentir que no pots tenir vida pròpia, és una senyal important a tenir en compte. Parla-ho amb algú de confiança!";
+
+  if (/(amor|enamorar|m'agrada algú|crush|m'he enamorat|tinc sentiments per|estic enamorat|estic enamorada|sento alguna cosa per)/.test(t))
+    return "Aaai, l'enamorament! 💛 És una de les emocions més intenses que existeixen. Pots sentir papallones a l'estòmac, pensar molt en aquella persona, posar-te nerviós/a quan la veus... Tot és normal i molt maco! No has d'afanyar-te ni actuar de cap manera concreta. Si vols dir-li alguna cosa, fes-ho quan et sentis preparat/a. I si no et corresponen, dol, però passa — i aprens molt de cada experiència 🦋";
+
+  if (/(ruptura|hem trencat|m'ha deixat|he deixat|trencament|no supero la ruptura|em fa mal la ruptura)/.test(t))
+    return "Les ruptures dolen molt, i el que sents és completament vàlid 💔 No hi ha un temps 'correcte' per superar-ho. Algunes coses que ajuden: permetre't sentir el que sents (plorar si cal!), passar temps amb amics i família, fer activitats que t'agradin, i no mirar compulsivament les xarxes de l'altra persona. Si passat un temps segueixes molt malament, parla-ho amb algú. El temps i el suport ajuden molt!";
+
+  if (/(amistat|amic|amiga|problemes amb un amic|discussió amb un amic|m'han traït|cotilleig|gossip)/.test(t))
+    return "Les amistats a la teva edat passen per molts alts i baixos 🤝 Les discussions són normals, però la clau és com es gestionen. Per resoldre un conflicte: parla directament amb la persona (no per missatges), escolta el seu punt de vista, explica com et has sentit sense atacar, i busca solucions junts. Si algú et fa sentir malament reiteradament, no estàs obligat/a a mantenir aquella amistat. Mereixes amistats que et facin sentir bé!";
+
+  // ── IDENTITAT I DIVERSITAT ──
+  if (/(gay|lesbiana|bisexual|homosexual|soc gay|crec que soc gay|m'agraden els nois i soc noi|m'agraden les noies i soc noia|atracció pel mateix sexe)/.test(t))
+    return "Gràcies per compartir-me això, és un pas valent 🏳️‍🌈 L'orientació sexual és una part de qui ets, i tenir atracció cap a persones del mateix sexe és completament normal i vàlid. No has de posar-te cap etiqueta ni decidir res ara mateix — pren el temps que necessitis. Si et sents confós/a o necessites parlar-ho, el Casal Lambda de Catalunya (servei@casal-lambda.org) ofereix suport especialitzat per a joves LGTBI+. No estàs sol/a!";
+
+  if (/(trans|transgènere|transgener|em sento noi però tinc cos de noia|em sento noia però tinc cos de noi|identitat de gènere|gènere no binari|no binari|no binària|queer)/.test(t))
+    return "La identitat de gènere és com et sents per dins, i pot ser diferent del sexe assignat en néixer 🏳️‍⚧️ No hi ha una única manera de ser. Sentir que no encaixes en les categories 'noi' o 'noia' és vàlid. No has de decidir res ara — és un procés personal que porta el seu temps. Si vols suport, el Casal Lambda i el SAS (Servei d'Atenció a Persones Trans) de Catalunya ofereixen acompanyament especialitzat per a joves. Mereixes sentir-te bé amb qui ets!";
+
+  if (/(orientació sexual|qu[eè] [eé]s l'orientació sexual|heterosexual|heterosexualitat|diversitat|lgbtq)/.test(t))
+    return "L'orientació sexual fa referència a qui et sents atret/a emocionalment i físicament 🏳️‍🌈 Existeixen moltes orientacions: heterosexual (atracció pel sexe oposat), homosexual/gay/lesbiana (atracció pel mateix sexe), bisexual (atracció per més d'un gènere), asexual (poca o cap atracció sexual), pansexual... i moltes més. Totes són vàlides i normals. L'important és respectar-se i respectar els altres!";
+
+  if (/(estereotips|rols de gènere|els nois han de|les noies han de|masculinitat|feminitat|coses de nois|coses de noies)/.test(t))
+    return "Els estereotips de gènere ens diuen com 'hauríem' de ser en funció del nostre sexe — i sovint ens limiten molt! 🚫 'Els nois no ploren', 'les noies han de ser dolces'... tot això és una construcció social, no una veritat. Cada persona és lliure d'expressar-se com vulgui: plorar, ser valent/a, tenir qualsevol hobby, vestir com vulgui. No hi ha coses 'de nois' ni 'de noies' — hi ha coses de persones!";
+
+  // ── PORNOGRAFIA ──
+  if (/(porno|pornografia|he vist pornografia|he vist porno|videoclips sexuals|contingut per a adults)/.test(t))
+    return "Ok, parlem-ne sense tabús 🚫 La pornografia és ficció, com una peli d'acció: les situacions, els cossos i les reaccions estan molt allunyats de la realitat. Problemes que pot causar: expectatives irreals sobre el cos i el sexe, idees equivocades sobre el consentiment, i de vegades addicció. Si has vist alguna cosa que t'ha confós o incomodat, és normal — pots preguntar-me el que sigui o parlar-ho amb un adult de confiança!";
+
+  if (/(sexting|enviar fotos íntimes|enviar fotos nues|m'han demanat fotos|fotografia íntima|compartir fotos)/.test(t))
+    return "Tema molt important! 📵 El sexting (enviar fotos o vídeos íntims) té riscos seriosos, especialment per a menors. Un cop envies una imatge, perds el control sobre ella — pot ser compartida sense el teu permís. A més, enviar o rebre contingut íntim de menors és il·legal a Espanya, fins i tot entre persones de la mateixa edat. Si algú et pressiona per enviar fotos, és una bandera vermella clara. Pots dir NOi parlar-ho amb un adult!";
+
+  if (/(ciberbullying|bullying online|acós a internet|m'insulten a internet|m'assetgen a les xarxes|m'estan acosant)/.test(t))
+    return "L'assetjament online és molt seriós i no l'has de normalitzar 🛑 Si algú t'insulta, t'amenaça, publica coses teves sense permís o et fa sentir malament a internet: guarda les proves (captures de pantalla), bloca la persona, i explica-ho a un adult de confiança com més aviat millor. A Espanya pots denunciar-ho a la policia. No és culpa teva i no estàs obligat/a a aguantar-ho!";
+
+  // ── XARXES SOCIALS ──
+  if (/(xarxes|instagram|tiktok|youtube|snapchat|twitch|filtres|influencer|likes|m'agrada|presió xarxes|imatge)/.test(t))
+    return "Les xarxes mostren una versió molt editada de la realitat 📱 Filtres, llum perfecta, cent fotos fins trobar-ne una bona, photoshop... Ningú mostra el seu pitjor dia a Instagram. Comparar-se amb el que veus allà és comparar-te amb una ficció. Els 'likes' no defineixen el teu valor ni la teva popularitat real. Si alguna cosa a les xarxes et fa sentir malament reiteradament, pots silenciar o deixar de seguir aquell compte — el teu benestar va primer!";
+
+  if (/(addicci[oó] a les xarxes|addicci[oó] al m[oò]bil|no puc deixar el m[oò]bil|enganxat al m[oò]bil|massa temps al m[oò]bil)/.test(t))
+    return "L'ús excessiu del mòbil o les xarxes és molt comú i té efectes reals sobre el benestar 📵 Alguns senyals: et poses nerviós/a si no tens el mòbil, perds la noció del temps, et descuides de les coses importants... Si t'identifiques, pot ajudar: establir hores sense mòbil (sobretot al dormir), desactivar notificacions, fer activitats offline. Si és molt intens, parla-ho amb un adult!";
+
+  // ── COS I IMATGE ──
+  if (/(em veig gros|em veig grossa|estic gorda|estic gordo|vull aprimar|dieta|pes|pes corporal|IMC)/.test(t))
+    return "El teu cos mereix respecte i cura, no guerra 💛 Durant la pubertat el cos canvia de maneres que de vegades no controles i pot costar acceptar-ho. Però recorda: els cossos que veus als anuncis i xarxes no representen la realitat — estan editats o pertanyen a persones amb feina de cuidar el cos de forma professional. L'important és estar sa i sentir-te bé, no tenir un cos concret. Si tens preocupacions sobre el pes, parla amb el teu metge, que és qui et pot orientar millor!";
+
+  if (/(trastorn alimentari|anorexia|bulimia|no menjo|menjo massa|purgo|vomito|tinc por a menjar)/.test(t))
+    return "Gràcies per confiar-me això, és molt valent 🤍 Els trastorns alimentaris són malalties serioses i necessiten ajuda professional. Si el que sents t'identifica, parla amb un adult de confiança com més aviat millor: un familiar, el metge, o el tutor. L'Aliança Nacional de Trastorns Alimentaris té recursos d'ajuda. No ho has de gestionar sol/a, i amb ajuda es pot superar!";
+
+  // ── FAMÍLIA I ESCOLA ──
+  if (/(parlar amb els pares|parlar amb la fam[ií]lia|com ho explico a casa|els meus pares no m'entenen|com parlar amb els pares|vergonya amb els pares)/.test(t))
+    return "Parlar amb la família sobre sexualitat pot fer molta vergonya, ho entenc! 😅 Alguns consells: tria un bon moment (no quan estiguin estressats), comença amb 'tinc una pregunta i em fa vergonya' — la majoria de pares agraïran l'honstedat. Si no et sents còmode amb els pares, pots provar amb un germà gran, un oncle/a, o el tutor de l'escola. L'important és tenir algú de confiança amb qui parlar!";
+
+  if (/(tutor|orientador|psic[oò]leg|psicòleg escola|parlar amb l'escola|professor|mestre)/.test(t))
+    return "El tutor/a, orientador/a i psicòleg/a de l'escola estan allà precisament per ajudar-te en moments difícils 🏫 Les converses amb ells/elles són confidencials (no ho expliquen als pares sense el teu permís, tret que hi hagi un risc greu). Pots anar a parlar sense haver de tenir tot clar — pots simplement dir 'necessito parlar amb algú'. Demanar ajuda a un professional és una decisió molt madura i intel·ligent!";
+
+  // ── ASSETJAMENT / BULLYING ──
+  if (/(bullying|assetjament|m'estan fent bullying|m'assetgen|m'insult|em peguen|em marginen|se'n riuen de mi)/.test(t))
+    return "L'assetjament escolar és molt seriós i no és culpa teva 🛑 Ningú mereix ser tractat així. El que has de fer: explica-ho a un adult de confiança (tutor, pares) com més aviat millor. Guarda proves si és online. No t'aïllis — busca suport en amistats o família. Sé que de vegades fa por parlar-ho, però guardar-ho sol fa que duri més. Mereixeu ajuda i la situació pot millorar amb suport!";
+
+  // ── CONSENTIMENT / ABÚS ──
+  if (/(abús|m'han tocat|m'han forçat|agressió sexual|em toca sense voler|un adult em toca|algú m'ha fet alguna cosa|m'han fet mal)/.test(t))
+    return "Gràcies per dir-me-ho, ets molt valent/a 🤍 El que descrius és molt seriós i no és culpa teva, mai. Has de parlar-ho amb un adult de confiança com més aviat millor: un pare, mare, tutor o qualsevol adult que et faci sentir segur/a. Si no pots fer-ho presencialment, pots trucar al 116 (línia d'ajuda per a nens i joves) o al 900 720 720 (atenció a víctimes de violència). No estàs sol/a i hi ha persones preparades per ajudar-te!";
+
+  // ── ANTICONCEPCIÓ D'URGÈNCIA ──
+  if (/(píndola del dia despr[eé]s|anticonceptiu d'urgència|postinor|s'ha trencat el cond[oó]|relació sense protecci[oó])/.test(t))
+    return "La píndola del dia després és un mètode anticonceptiu d'urgència — no és per usar-lo habitualment 🏥 S'ha de prendre com més aviat millor (idealment en les primeres 24h, és eficaç fins a 72h). Es pot obtenir a farmàcies sense recepta si tens 16 anys o més. Si ets menor, un metge o centre de salut et poden orientar. Recorda: no protegeix de MTS, per això el preservatiu segueix sent essencial!";
+
+  // ── MITES ──
+  if (/(és cert que|és veritat que|mite|mites|he sentit que|m'han dit que)/.test(t))
+    return "Bona actitud preguntar abans de creure alguna cosa! 🧐 Hi ha molts mites sobre sexualitat que circulen. Alguns molt comuns i FALSOS: 'la primera vegada sempre fa molt mal' (no necessàriament), 'pots quedar embarassada en qualsevol moment del cicle' (hi ha dies fèrtils), 'els gelosies demostren amor' (no, és control), 'el sexe oral és 100% segur' (pot transmetre ITS). Pregunta'm sobre el mite concret que vols aclarir!";
+
+  if (/(primera vegada|la primera vegada|pr[iu]mera relació sexual|m'haig de preocupar|quan és el bon moment)/.test(t))
+    return "No hi ha una edat 'correcta' per tenir relacions sexuals 💛 L'important és que sigui una decisió teva, lliure, sense pressió de ningú, quan tu et sentis preparat/a. Factors a tenir en compte: consentiment mutu i entusiasta, usar protecció (preservatiu!), confiar en l'altra persona, i sentir-te còmode/a. Si algú et pressiona perquè 'ja ets massa gran per no haver-ho fet', recorda que tu marques el teu ritme. No hi ha pressa!";
+
+  // ── RECURSOS D'AJUDA ──
+  if (/(ajuda|telèfon d'ajuda|on puc demanar ajuda|recursos|qui em pot ajudar|no sé a qui acudir)/.test(t))
+    return "Aquí tens els principals recursos d'ajuda! 🤝<br><br>📞 <b>Telèfon de l'Esperança:</b> 93 414 48 48<br>📞 <b>Línia 116 (nens i joves):</b> 116 111<br>📞 <b>Línia 900 (violència):</b> 900 900 120 (gratuït)<br>📞 <b>Atenció psicològica 24h:</b> 024<br>📧 <b>LGTBI+ Catalunya:</b> servei@casal-lambda.org<br>🏫 <b>A l'escola:</b> tutor/a o orientador/a<br><br>Tots ells estan per ajudar-te, sense jutjar!";
+
+  // ── POR / VERGONYA ──
+  if (/(por|vergonya|m'avergonyeixo|tinc por|no goso|em fa vergonya preguntar)/.test(t))
+    return "És molt normal sentir por o vergonya amb aquests temes — ens han ensenyat que no s'han de parlar, i és una llàstima 🤍 Però aquí cap pregunta és tonta, i tothom té dubtes. El fet que estiguis preguntant ja diu molt de tu. Endavant, pots dir-me el que vulguis sense cap filtre!";
+
+  if (/(diferent|rara|rar|estrany|estranya|no encaixo|no encaix|em sento rara|em sento rar)/.test(t))
+    return "Sentir-se diferent és molt comú a la teva edat, més del que et penses 🤍 Gairebé tothom ho sent en algun moment. No encaixar del tot amb un grup no vol dir que hi hagi res malament en tu — vol dir que estàs buscant el teu lloc, i el trobaràs. Ets únic/a i això és el teu punt fort!";
+
+  // ── SALUTACIÓ DE COMIAT ──
+  if (/(adéu|fins aviat|fins ara|em vaig|ciao|bye|bbye|chao)/.test(t))
+    return "Adéu! 👋 Ha estat un plaer parlar amb tu. Recorda que sempre pots tornar si tens més dubtes. Cuida't molt! 💛";
+
+  // ── RESPOSTA GENÈRICA AMB LLISTA DE TEMES ──
+  return "Mmm, no estic segura d'haver-te entès del tot 😊 Pots intentar reformular la pregunta? Puc ajudar-te amb temes com: pubertat i canvis al cos, menstruació, mètodes anticonceptius, consentiment, autoestima, emocions, relacions sanes i tòxiques, diversitat i identitat, pornografia, xarxes socials, assetjament, o com parlar amb la família. Escriu el que vulguis, sense filtre!";
+}
+
+// ===== CONTACT FORM =====
+function submitForm() {
+  const name = document.getElementById('formName').value.trim();
+  const msg = document.getElementById('formMsg').value.trim();
+  if (!name || !msg) {
+    alert('Si us plau, omple almenys el teu nom i el missatge.');
+    return;
+  }
+  document.getElementById('formName').value = '';
+  document.getElementById('formEmail').value = '';
+  document.getElementById('formMsg').value = '';
+  document.getElementById('formTopic').value = '';
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
